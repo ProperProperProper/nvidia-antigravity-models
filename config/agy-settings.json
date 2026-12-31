@@ -1,0 +1,5 @@
+{
+  "Model Selection": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "Effort": "medium",
+  "Output Format": "text"
+}
