@@ -1,55 +1,88 @@
 # NVIDIA Free Models + Antigravity CLI
 
-Private repo for integrating NVIDIA free models (via NVIDIA NIM) with the Antigravity CLI (`agy`).
+Private repo for integrating **all free NVIDIA NIM models** with the Antigravity CLI (`agy`) — two paths:
 
-## Overview
+1. **Via `agy`** — NVIDIA models already in the Antigravity catalog (subject to AGY plan limits)
+2. **Direct NVIDIA NIM** — call NVIDIA NIM with your own API key (bypasses AGY limits entirely)
 
-This repo contains example configurations and usage patterns for running NVIDIA free models through the Antigravity CLI.
+---
 
 ## Quick Start
 
-1. Install Antigravity CLI:
+### Option A: Via Antigravity CLI (`agy`)
 
 ```bash
+# 1. Install Antigravity CLI
 brew install antigravity-cli
-```
 
-2. Sign in:
-
-```bash
+# 2. Sign in
 agy login
+
+# 3. List all NVIDIA models
+agy models | grep "NVIDIA NIM"
+
+# 4. Run a prompt (use the custom- prefix for NVIDIA models)
+agy --model custom-nvidia-nemotron-3-5-super-vl-120b-a12b \
+  --print-timeout 60s \
+  --print "Hello, what free NVIDIA models are available?"
 ```
 
-3. List available NVIDIA models:
+### Option B: Direct NVIDIA NIM (bypasses AGY limits — recommended if you hit AGY quotas)
 
 ```bash
-agy models
+# 1. Get a free key from https://build.nvidia.com
+
+# 2. Store it in macOS keychain
+chmod +x nim/setup-keychain.sh
+./nim/setup-keychain.sh "your-nvidia-api-key-here"
+
+# 3. List models
+python3 nim/nim.py models
+
+# 4. Chat with any model — no AGY limits
+python3 nim/nim.py chat nvidia/nemotron-3.5-super-vl-120b-a12b "Hello!"
 ```
 
-4. Run a prompt using an NVIDIA free model:
-
-```bash
-agy --model nvidia/nemotron-3.5-super-vl-120b-a12b --print "Hello, what free NVIDIA models are available?"
-```
-
-## Example: NVIDIA Nemotron Super VL
-
-```bash
-agy --model nvidia/nemotron-3.5-super-vl-120b-a12b \
-  --print-timeout 60 \
-  --print "Explain how NVIDIA NIM inference works in 3 bullet points."
-```
+---
 
 ## Repo Contents
 
-- `README.md` — this file
-- `HOWTO_NVIDIA_MODELS.md` — how to connect all free NVIDIA models to the Antigravity CLI (via `agy`)
-- `nim/` — direct NVIDIA NIM client using your own API key (bypasses AGY limits)
-  - `nim/nim.py` — Python client calling `https://integrate.api.nvidia.com/v1`
-  - `nim/setup-keychain.sh` — store your NVIDIA API key in macOS keychain
-  - `nim/README.md` — setup and usage for direct API key usage
-- `config/` — example Antigravity settings for NVIDIA models
-- `examples/` — sample prompts and scripts
+| Path | Purpose |
+|---|---|
+| `README.md` | This file |
+| `HOWTO_NVIDIA_MODELS.md` | Full how-to: `agy` path + direct NIM path + model catalog + cheat sheet |
+| `nim/nim.py` | Python client calling `https://integrate.api.nvidia.com/v1` directly |
+| `nim/setup-keychain.sh` | Store your NVIDIA API key in macOS keychain |
+| `nim/README.md` | Setup + usage for direct API key usage |
+| `config/agy-settings.json` | Example Antigravity settings for NVIDIA models |
+| `examples/run-nemotron.sh` | Sample shell script to run a prompt via `agy` |
+| `examples/run-nim-direct.sh` | Sample shell script to run a prompt via direct NIM |
+| `Makefile` | Build/test targets |
+| `.gitignore` | Python/macOS ignore rules |
+| `LICENSE` | MIT license |
+| `CONTRIBUTING.md` | Contribution guidelines |
+
+---
+
+## Build / Test
+
+```bash
+# Syntax check the Python client
+python3 -m py_compile nim/nim.py && echo "nim.py: OK"
+
+# Or via make
+make test
+
+# List available models (requires NVIDIA_API_KEY in keychain or env)
+python3 nim/nim.py models
+make models
+
+# Test chat (requires NVIDIA_API_KEY)
+python3 nim/nim.py chat nvidia/nemotron-3.5-super-vl-120b-a12b "Say hello in one sentence"
+make chat MODEL=nvidia/nemotron-3.5-super-vl-120b-a12b PROMPT="Say hello in one sentence"
+```
+
+---
 
 ## License
 
