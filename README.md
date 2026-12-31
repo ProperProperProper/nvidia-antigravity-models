@@ -43,7 +43,11 @@ agy --model nvidia/nemotron-3.5-super-vl-120b-a12b \
 ## Repo Contents
 
 - `README.md` — this file
-- `HOWTO_NVIDIA_MODELS.md` — how to connect all free NVIDIA models to the Antigravity CLI
+- `HOWTO_NVIDIA_MODELS.md` — how to connect all free NVIDIA models to the Antigravity CLI (via `agy`)
+- `nim/` — direct NVIDIA NIM client using your own API key (bypasses AGY limits)
+  - `nim/nim.py` — Python client calling `https://integrate.api.nvidia.com/v1`
+  - `nim/setup-keychain.sh` — store your NVIDIA API key in macOS keychain
+  - `nim/README.md` — setup and usage for direct API key usage
 - `config/` — example Antigravity settings for NVIDIA models
 - `examples/` — sample prompts and scripts
 
