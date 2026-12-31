@@ -43,6 +43,7 @@ agy --model nvidia/nemotron-3.5-super-vl-120b-a12b \
 ## Repo Contents
 
 - `README.md` — this file
+- `HOWTO_NVIDIA_MODELS.md` — how to connect all free NVIDIA models to the Antigravity CLI
 - `config/` — example Antigravity settings for NVIDIA models
 - `examples/` — sample prompts and scripts
 
